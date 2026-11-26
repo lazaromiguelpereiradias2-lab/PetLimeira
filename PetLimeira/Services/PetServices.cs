@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using PetLimeira.Models;
+using PetLimeira.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace PetLimeira.Services
+{
+    // Classe para services da classe Pet.cs, sendo utilizada primordialmente em PetForm
+    public static class PetServices
+    {
+        public static List<Pet> ListarPets()
+        {
+            using var banco = new DataBaseContext();
+
+            return banco.ControlePet
+                        .Include(p => p.Tutor) 
+                        .ToList();
+        }
+
+        public static void InserirPet(Pet novoPet)
+        {
+            using var banco = new DataBaseContext();
+
+            banco.ControlePet.Add(novoPet);
+
+            banco.SaveChanges();
+        }
+    }
+}
